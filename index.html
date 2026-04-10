@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>te' Amazon JP — 3월 마감 & 4·5월 전략</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #fafafa;
+    --green: #1a6b3c;
+    --green-light: #2d9e5f;
+    --green-pale: #e6f4ec;
+    --red: #c0392b;
+    --red-pale: #fdf0ef;
+    --yellow: #d4a017;
+    --yellow-pale: #fef9ed;
+    --blue: #1a4a8a;
+    --blue-pale: #eef4ff;
+    --gray: #6b7280;
+    --gray-light: #f3f4f6;
+    --border: #e5e7eb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #f0f0ee;
+    color: var(--black);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .slide {
+    width: 1100px;
+    min-height: 620px;
+    margin: 24px auto;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    overflow: hidden;
+    position: relative;
+    page-break-after: always;
+  }
+
+  /* ── COVER ── */
+  .slide-cover {
+    background: var(--black);
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide-cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45,158,95,0.25) 0%, transparent 70%);
+  }
+  .slide-cover::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 40%;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45,158,95,0.12) 0%, transparent 70%);
+  }
+  .cover-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--green-light);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .cover-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 52px;
+    line-height: 1.1;
+    color: white;
+    margin-bottom: 8px;
+  }
+  .cover-title em { font-style: italic; color: var(--green-light); }
+  .cover-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 16px;
+    font-weight: 300;
+  }
+  .cover-meta { margin-top: 40px; display: flex; gap: 32px; }
+  .cover-meta-item { border-left: 2px solid var(--green-light); padding-left: 12px; }
+  .cover-meta-label { font-family: 'Space Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; text-transform: uppercase; }
+  .cover-meta-value { font-size: 14px; color: white; font-weight: 500; margin-top: 2px; }
+
+  /* ── SLIDE STRUCTURE ── */
+  .slide-header {
+    padding: 40px 60px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--green-light);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .slide-title { font-family: 'DM Serif Display', serif; font-size: 30px; color: var(--black); line-height: 1.2; }
+  .slide-body { padding: 32px 60px 44px; }
+  .page-num { position: absolute; bottom: 20px; right: 28px; font-family: 'Space Mono', monospace; font-size: 10px; color: var(--gray); letter-spacing: 0.1em; }
+
+  /* ── KPI ── */
+  .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 28px; }
+  .kpi-card { background: var(--gray-light); border-radius: 8px; padding: 20px 16px; }
+  .kpi-card.highlight { background: var(--green); color: white; }
+  .kpi-card.bad { background: var(--red-pale); border: 1px solid #f5c6c2; }
+  .kpi-label { font-size: 11px; font-weight: 500; color: var(--gray); letter-spacing: 0.04em; margin-bottom: 6px; }
+  .kpi-card.highlight .kpi-label { color: rgba(255,255,255,0.6); }
+  .kpi-value { font-family: 'Space Mono', monospace; font-size: 24px; font-weight: 700; color: var(--black); line-height: 1; }
+  .kpi-card.highlight .kpi-value { color: white; }
+  .kpi-card.bad .kpi-value { color: var(--red); }
+  .kpi-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; margin-top: 8px; padding: 2px 8px; border-radius: 20px; }
+  .badge-up { background: #dcfce7; color: #166534; }
+  .badge-down { background: #fee2e2; color: #991b1b; }
+  .badge-warn { background: var(--yellow-pale); color: #92400e; }
+  .kpi-card.highlight .kpi-badge { background: rgba(255,255,255,0.2); color: white; }
+
+  /* ── TABLE ── */
+  .compare-table { width: 100%; border-collapse: collapse; }
+  .compare-table th { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray); padding: 10px 16px; text-align: right; border-bottom: 2px solid var(--black); }
+  .compare-table th:first-child { text-align: left; }
+  .compare-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 13px; text-align: right; }
+  .compare-table td:first-child { text-align: left; font-weight: 600; }
+  .compare-table tr.highlight-row td { background: var(--green-pale); font-weight: 700; }
+  .compare-table tr.highlight-row td:first-child { color: var(--green); }
+  .up { color: var(--green); } .dn { color: var(--red); } .flat { color: var(--gray); }
+  .mono { font-family: 'Space Mono', monospace; font-size: 12px; }
+
+  /* ── CALENDAR ── */
+  .cal-grid-wrap { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-weekday { font-size: 10px; font-weight: 700; color: var(--gray); text-align: center; padding: 4px 0; letter-spacing: 0.05em; }
+  .cal-day { border-radius: 5px; padding: 6px 4px; text-align: center; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .cal-day.buy { background: var(--green-pale); border: 1px solid #a7f3d0; }
+  .cal-day.nobuy { background: var(--gray-light); border: 1px solid var(--border); }
+  .cal-day.empty { background: transparent; }
+  .cal-dn { font-size: 11px; font-weight: 700; color: var(--black); }
+  .cal-day.buy .cal-dn { color: var(--green); }
+  .cal-day.nobuy .cal-dn { color: var(--gray); }
+  .cal-amt { font-size: 9px; font-family: 'Space Mono', monospace; }
+  .cal-day.buy .cal-amt { color: var(--green); }
+  .cal-day.nobuy .cal-amt { color: #9ca3af; }
+  .cal-event { font-size: 8px; background: var(--green); color: white; border-radius: 2px; padding: 1px 3px; margin-top: 1px; }
+  .cal-legend { display: flex; gap: 16px; margin-bottom: 10px; font-size: 11px; color: var(--gray); align-items: center; }
+  .cal-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 4px; vertical-align: middle; }
+
+  /* ── ISSUE CARDS ── */
+  .issue-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .issue-card { border-radius: 8px; padding: 18px; }
+  .issue-card.red { background: var(--red-pale); border-left: 4px solid var(--red); }
+  .issue-card.yellow { background: var(--yellow-pale); border-left: 4px solid var(--yellow); }
+  .issue-card.blue { background: var(--blue-pale); border-left: 4px solid var(--blue); }
+  .issue-card.green { background: var(--green-pale); border-left: 4px solid var(--green); }
+  .issue-card.gray { background: var(--gray-light); border-left: 4px solid var(--gray); }
+  .issue-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .issue-badge { font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 700; }
+  .issue-card.red .issue-badge { background: var(--red); color: white; }
+  .issue-card.yellow .issue-badge { background: var(--yellow); color: white; }
+  .issue-card.blue .issue-badge { background: var(--blue); color: white; }
+  .issue-card.green .issue-badge { background: var(--green); color: white; }
+  .issue-card.gray .issue-badge { background: var(--gray); color: white; }
+  .issue-bullet { font-size: 11.5px; color: #374151; margin-bottom: 5px; padding-left: 14px; position: relative; line-height: 1.55; }
+  .issue-bullet::before { content: '→'; position: absolute; left: 0; color: var(--gray); font-size: 10px; top: 2px; }
+
+  /* ── STRATEGY ── */
+  .month-label { display: inline-block; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; padding: 4px 14px; border-radius: 20px; margin-bottom: 14px; }
+  .month-label.apr { background: var(--blue); color: white; }
+  .month-label.may { background: var(--green); color: white; }
+  .strategy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .strategy-card { border-radius: 8px; padding: 16px; border: 1px solid var(--border); }
+  .strategy-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
+  .tag-ad { background: #ede9fe; color: #5b21b6; }
+  .tag-cvr { background: #ffedd5; color: #9a3412; }
+  .tag-content { background: var(--green-pale); color: var(--green); }
+  .tag-promo { background: var(--blue-pale); color: var(--blue); }
+  .strategy-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .s-bullet { font-size: 11px; color: #374151; margin-bottom: 4px; padding-left: 12px; position: relative; line-height: 1.5; }
+  .s-bullet::before { content: '·'; position: absolute; left: 2px; font-weight: 900; color: var(--gray); }
+
+  /* ── GENDER BOX ── */
+  .gender-box { background: linear-gradient(135deg, #1a0a2e 0%, #2d1b69 100%); border-radius: 10px; padding: 24px 28px; color: white; position: relative; overflow: hidden; }
+  .gender-box::before { content: '♂'; font-size: 110px; position: absolute; right: 16px; top: -10px; opacity: 0.05; line-height: 1; }
+  .gender-title { font-size: 11px; font-weight: 700; color: #c4b5fd; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+  .gender-headline { font-family: 'DM Serif Display', serif; font-size: 22px; margin-bottom: 14px; line-height: 1.3; }
+  .gender-headline em { color: #a78bfa; font-style: italic; }
+  .gender-findings { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .gender-finding { background: rgba(255,255,255,0.07); border-radius: 6px; padding: 10px 12px; border: 1px solid rgba(255,255,255,0.08); }
+  .gf-label { font-size: 9px; color: #a78bfa; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 3px; }
+  .gf-value { font-size: 12px; font-weight: 600; }
+  .gs-label { font-size: 10px; color: #c4b5fd; font-weight: 700; margin-bottom: 6px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .gs-items { display: flex; flex-wrap: wrap; gap: 6px; }
+  .gs-item-pos { background: rgba(167,139,250,0.15); border: 1px solid rgba(167,139,250,0.3); border-radius: 5px; padding: 5px 12px; font-size: 10px; color: #e9d5ff; }
+  .gs-item-neg { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); border-radius: 5px; padding: 5px 12px; font-size: 10px; color: #fca5a5; }
+
+  /* ── SUMMARY BOX ── */
+  .highlight-box { background: var(--green-pale); border: 1px solid #a7f3d0; border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 12px; line-height: 1.6; }
+  .highlight-box strong { color: var(--green); }
+
+  .warn-box { background: var(--yellow-pale); border: 1px solid #fde68a; border-radius: 8px; padding: 14px 18px; margin-top: 12px; font-size: 12px; line-height: 1.6; }
+  .warn-box strong { color: var(--yellow); }
+
+  /* ── SUMMARY ROW ── */
+  .summary-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 20px; }
+  .summary-card { border-radius: 8px; padding: 16px; text-align: center; }
+  .summary-card.good { background: var(--green-pale); border: 1px solid #a7f3d0; }
+  .summary-card.bad { background: var(--red-pale); border: 1px solid #fca5a5; }
+  .summary-card.neutral { background: var(--yellow-pale); border: 1px solid #fde68a; }
+  .summary-card-label { font-size: 11px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .summary-card-value { font-family: 'Space Mono', monospace; font-size: 20px; font-weight: 700; }
+  .summary-card.good .summary-card-value { color: var(--green); }
+  .summary-card.bad .summary-card-value { color: var(--red); }
+  .summary-card.neutral .summary-card-value { color: var(--yellow); }
+  .summary-card-sub { font-size: 11px; color: var(--gray); margin-top: 3px; }
+
+  /* ── SKU ── */
+  .sku-table { width: 100%; border-collapse: collapse; }
+  .sku-table th { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray); padding: 8px 12px; border-bottom: 2px solid var(--black); text-align: right; }
+  .sku-table th:first-child { text-align: left; }
+  .sku-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); font-size: 12px; text-align: right; }
+  .sku-table td:first-child { text-align: left; }
+  .cvr-bar-wrap { background: #f3f4f6; border-radius: 4px; height: 8px; width: 80px; display: inline-block; vertical-align: middle; position: relative; overflow: hidden; margin-left: 8px; }
+  .cvr-bar-fill { height: 100%; border-radius: 4px; background: var(--green); position: absolute; left: 0; }
+
+  .sub-title { font-size: 11px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 10px; border-radius: 20px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .tag-green { background: var(--green-pale); color: var(--green); }
+  .tag-red { background: var(--red-pale); color: var(--red); }
+
+  /* ── CVR DETAIL TABLE ── */
+  .cvr-detail { width: 100%; border-collapse: collapse; }
+  .cvr-detail th { font-size: 11px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.06em; padding: 8px 10px; border-bottom: 2px solid var(--black); text-align: left; }
+  .cvr-detail td { padding: 10px 10px; border-bottom: 1px solid var(--border); font-size: 12px; vertical-align: top; }
+  .cvr-detail tr:last-child td { border-bottom: none; }
+  .cvr-detail td:first-child { font-weight: 700; white-space: nowrap; width: 70px; text-align: center; }
+  .cvr-detail td:nth-child(2) { width: 130px; }
+  .cvr-detail td.action { background: var(--green-pale); font-size: 11px; line-height: 1.6; }
+  .phase-tag { display: inline-block; font-size: 9px; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-bottom: 4px; }
+  .phase-apr { background: var(--blue); color: white; }
+  .phase-may { background: var(--green); color: white; }
+
+  @media print {
+    body { background: white; }
+    .slide { margin: 0; box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     SLIDE 1 · COVER
+══════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-cover">
+    <div class="cover-eyebrow">Amazon Japan · Brand Monthly Report</div>
+    <div class="cover-title">te' 월간 보고서<br><em>3월 마감 + 4·5월 전략</em></div>
+    <div class="cover-sub">2026년 3월 성과 분석 및 2분기 운영전략</div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">플랫폼</div>
+        <div class="cover-meta-value">Amazon.co.jp</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">브랜드</div>
+        <div class="cover-meta-value">te' (테)</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-num">01 / 07</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SLIDE 2 · KPI
+══════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <div>
+      <div class="section-num">Section 01 · Performance</div>
+      <div class="slide-title">3월 핵심 성과 지표</div>
+    </div>
+    <div></div>
+  </div>
+  <div class="slide-body">
+    <div class="kpi-grid">
+      <div class="kpi-card highlight">
+        <div class="kpi-label">총 매출</div>
+        <div class="kpi-value">¥74,468</div>
+        <div class="kpi-badge" style="background:rgba(255,255,255,0.2);color:white;">▲ +33% vs 2월</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">구매수</div>
+        <div class="kpi-value">24건</div>
+        <div class="kpi-badge badge-up">▲ +33% (18건→24건)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">총 세션</div>
+        <div class="kpi-value">6,370</div>
+        <div class="kpi-badge badge-up">▲ +12% vs 2월</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">일 평균 세션</div>
+        <div class="kpi-value">205</div>
+        <div class="kpi-badge" style="background:var(--gray-light);color:var(--gray);">외부광고 유지</div>
+      </div>
+      <div class="kpi-card bad">
+        <div class="kpi-label">구매전환율 CVR</div>
+        <div class="kpi-value">0.38%</div>
+        <div class="kpi-badge badge-warn">⚠ 목표 1.5% 미달</div>
+      </div>
+    </div>
+
+    <div class="sub-title">월별 트렌드 (2월 → 3월 중심)</div>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>월</th>
+          <th>총 매출</th>
+          <th>구매수</th>
+          <th>총 세션</th>
+          <th>CVR</th>
+          <th>AOV</th>
+          <th>전월 대비</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>12월</td>
+          <td class="mono">¥74,723</td>
+          <td>27건</td>
+          <td class="mono">4,461</td>
+          <td>0.61%</td>
+          <td class="mono">¥2,768</td>
+          <td class="flat">—</td>
+        </tr>
+        <tr>
+          <td>1월</td>
+          <td class="mono">¥70,839</td>
+          <td>26건</td>
+          <td class="mono">3,889</td>
+          <td>0.67%</td>
+          <td class="mono">¥2,725</td>
+          <td class="dn">▼ -5%</td>
+        </tr>
+        <tr>
+          <td>2월</td>
+          <td class="mono">¥56,018</td>
+          <td>18건</td>
+          <td class="mono">5,703</td>
+          <td class="dn">0.32%</td>
+          <td class="mono">¥3,112</td>
+          <td class="dn">▼ -21%</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>3월 ★</td>
+          <td class="mono">¥74,468</td>
+          <td>24건</td>
+          <td class="mono">6,370</td>
+          <td class="dn">0.38%</td>
+          <td class="mono">¥3,103</td>
+          <td class="up">▲ +33%</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="highlight-box">
+      💡 <strong>핵심 요약</strong>: 매출·구매수는 12월 수준을 거의 회복하며 반등 성공. 세션은 3개월 연속 증가세. 단, CVR 0.38%로 목표(1.5%) 대비 여전히 크게 미달 — <strong>유입 구조는 안정되었으나 구매 전환이 핵심 과제</strong>로 지속.
+    </div>
+  </div>
+  <div class="page-num">02 / 07</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SLIDE 3 · 일별 캘린더
+══════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <div>
+      <div class="section-num">Section 02 · Detail</div>
+      <div class="slide-title">3월 일별 구매 패턴</div>
+    </div>
+    <div style="text-align:right;padding-top:10px;font-size:12px;color:var(--gray);">
+      구매 발생 <strong style="color:var(--green)">17일</strong> &nbsp;|&nbsp; 구매 없음 <strong style="color:var(--gray)">14일</strong>
+    </div>
+  </div>
+  <div class="slide-body">
+    <div class="cal-legend">
+      <span><span class="cal-dot" style="background:var(--green-pale);border:1px solid #a7f3d0;"></span>구매 발생일</span>
+      <span><span class="cal-dot" style="background:var(--gray-light);border:1px solid var(--border);"></span>구매 없는 날</span>
+      <span style="margin-left:auto;">
+        <span style="font-size:11px;background:var(--green);color:white;padding:2px 8px;border-radius:3px;font-weight:600;">신생활 세일</span>
+        <span style="font-size:11px;color:var(--gray);margin-left:6px;">3/3 ~ 3/9</span>
+      </span>
+    </div>
+    <div class="cal-grid-wrap" style="margin-bottom:6px;">
+      <div class="cal-weekday">일</div><div class="cal-weekday">월</div><div class="cal-weekday">화</div>
+      <div class="cal-weekday">수</div><div class="cal-weekday">목</div><div class="cal-weekday">금</div><div class="cal-weekday">토</div>
+    </div>
+    <div class="cal-grid-wrap" id="cal"></div>
+
+    <div class="three-col" style="margin-top:18px;">
+      <div style="background:var(--green-pale);border-radius:8px;padding:14px;border:1px solid #a7f3d0;">
+        <div style="font-size:11px;font-weight:700;color:var(--green);margin-bottom:6px;">✅ 행사 기간 집중 성과</div>
+        <div style="font-size:11px;color:#374151;line-height:1.6;">신생활 세일(3/3~3/9) 기간 내 약 12건 집중 구매<br>3/9 단일 최고 성과 — 4건 / ¥12,792</div>
+      </div>
+      <div style="background:var(--gray-light);border-radius:8px;padding:14px;border:1px solid var(--border);">
+        <div style="font-size:11px;font-weight:700;color:var(--gray);margin-bottom:6px;">📊 전체 구매 발생률</div>
+        <div style="font-size:11px;color:#374151;line-height:1.6;">31일 중 17일(55%) 구매 발생<br>전환 없는 날도 세션 200+ 유입은 꾸준히 유지</div>
+      </div>
+      <div style="background:var(--yellow-pale);border-radius:8px;padding:14px;border:1px solid #fde68a;">
+        <div style="font-size:11px;font-weight:700;color:var(--yellow);margin-bottom:6px;">⚠ 월말 세션 변화</div>
+        <div style="font-size:11px;color:#374151;line-height:1.6;">3/27~3/30 세션 10~80 수준으로 감소<br>광고 일시 중단 기간 자연유입 한계 확인</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-num">03 / 07</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SLIDE 4 · 3월 총평 + 4월 방향
+══════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <div>
+      <div class="section-num">Section 03 · Review & Direction</div>
+      <div class="slide-title">3월 총평 & 4월 방향 제시</div>
+    </div>
+  </div>
+  <div class="slide-body">
+
+    <!-- 3월 총평 — 충분히 부각 -->
+    <div class="sub-title" style="margin-bottom:12px;">3월 총평</div>
+    <div style="display:grid;grid-template-columns:1fr 1.8fr 1.8fr;gap:14px;margin-bottom:22px;">
+
+      <!-- 잘 된 것 -->
+      <div style="background:var(--green-pale);border-radius:10px;padding:16px 18px;border-left:4px solid var(--green);">
+        <div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">✅ 긍정 신호</div>
+        <div style="font-size:22px;font-weight:900;color:var(--green);font-family:'Space Mono',monospace;line-height:1;">+33%</div>
+        <div style="font-size:12px;font-weight:700;color:var(--black);margin:4px 0 2px;">매출 ¥74,468 · 구매 24건</div>
+        <div style="font-size:11px;color:#374151;line-height:1.6;">세션 6,370으로 3개월 연속 증가. 신생활 세일 효과로 2월 저점 대비 회복. AOV ¥3,103 유지.</div>
+      </div>
+
+      <!-- 구조적 문제 1 -->
+      <div style="background:var(--red-pale);border-radius:10px;padding:16px 18px;border-left:4px solid var(--red);">
+        <div style="font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">⚠ 핵심 과제 — CVR</div>
+        <div style="font-size:22px;font-weight:900;color:var(--red);font-family:'Space Mono',monospace;line-height:1;">0.38%</div>
+        <div style="font-size:12px;font-weight:700;color:var(--black);margin:4px 0 6px;">목표 1.5% 대비 1/4 수준</div>
+        <div style="font-size:11px;color:#374151;line-height:1.7;">
+          세션 200+이 들어와도 하루 평균 구매는 1건 미만.<br>
+          <strong>원인 ①</strong> 리뷰 수 절대적 부족 — 구매 결정 신뢰 근거 없음<br>
+          <strong>원인 ②</strong> 브랜드 인지 초기 단계 — 첫 구매 허들 높음<br>
+          <strong>원인 ③</strong> 상세페이지 전달력 개선 후에도 효과 확인 중<br>
+          <strong>원인 ④</strong> 할인(30~40%) 반복에도 구매 전환 미발생 — 가격 외 요인
+        </div>
+      </div>
+
+      <!-- 구조적 문제 2 -->
+      <div style="background:var(--yellow-pale);border-radius:10px;padding:16px 18px;border-left:4px solid var(--yellow);">
+        <div style="font-size:10px;font-weight:700;color:var(--yellow);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">⚠ 광고 구조 과제</div>
+        <div style="font-size:22px;font-weight:900;color:var(--yellow);font-family:'Space Mono',monospace;line-height:1;">1채널</div>
+        <div style="font-size:12px;font-weight:700;color:var(--black);margin:4px 0 6px;">메타 단독 · 초록35 단일 소재</div>
+        <div style="font-size:11px;color:#374151;line-height:1.7;">
+          메타 외부광고만으로 트래픽 전량 의존.<br>
+          <strong>문제 ①</strong> 단일 소재 피로 누적 → CTR 하락 가능성<br>
+          <strong>문제 ②</strong> 아마존 내 검색 유입 전무 — 내부광고 부재<br>
+          <strong>문제 ③</strong> 광고 중단 시 자연유입 사실상 0<br>
+          <strong>문제 ④</strong> 초록35 집중으로 고CVR SKU(파랑 5.6%) 방치
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 4월 방향 — 간략 제시 -->
+    <div class="sub-title" style="margin-bottom:10px;">4월 방향 요약</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
+      <div style="background:var(--blue-pale);border-radius:8px;padding:12px 14px;border-top:3px solid var(--blue);">
+        <div style="font-size:10px;font-weight:700;color:var(--blue);margin-bottom:4px;">🌤 시즌 선점</div>
+        <div style="font-size:11px;color:#374151;line-height:1.6;">자외선 성수기 진입·골든위크 수요 공략. 봄 씬 소재 신규 제작.</div>
+      </div>
+      <div style="background:var(--green-pale);border-radius:8px;padding:12px 14px;border-top:3px solid var(--green);">
+        <div style="font-size:10px;font-weight:700;color:var(--green);margin-bottom:4px;">📢 광고 채널 확장</div>
+        <div style="font-size:11px;color:#374151;line-height:1.6;">메타 유지 + 아마존 내부광고 재개 검토. 파랑 별도 세트 운영.</div>
+      </div>
+      <div style="background:var(--yellow-pale);border-radius:8px;padding:12px 14px;border-top:3px solid var(--yellow);">
+        <div style="font-size:10px;font-weight:700;color:var(--yellow);margin-bottom:4px;">⭐ 리뷰 확보</div>
+        <div style="font-size:11px;color:#374151;line-height:1.6;">아마존 바인(Vine) 신청. 5월 리뷰 게시 → CVR 개선 파이프라인 구축.</div>
+      </div>
+      <div style="background:#f5f3ff;border-radius:8px;padding:12px 14px;border-top:3px solid #7c3aed;">
+        <div style="font-size:10px;font-weight:700;color:#7c3aed;margin-bottom:4px;">🎯 타겟 검증</div>
+        <div style="font-size:11px;color:#374151;line-height:1.6;">35세↑ 남성 소규모 테스트. 인플루언서 협업 탐색 시작.</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-num">04 / 07</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SLIDE 5 · 광고·성별 인사이트
+══════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <div>
+      <div class="section-num">Section 04 · Ad Insight</div>
+      <div class="slide-title">광고 운영 현황 & 성별 타겟 인사이트</div>
+    </div>
+  </div>
+  <div class="slide-body">
+    <div class="two-col">
+
+      <!-- 현황 -->
+      <div>
+        <div class="sub-title">현재 광고 운영 현황</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="issue-card blue" style="padding:14px;">
+            <div class="issue-title" style="font-size:12px;">📢 운영 구조</div>
+            <div class="issue-bullet">플랫폼: <strong>Meta(메타) 외부광고</strong> 단독 운영 (내부광고 중단 상태)</div>
+            <div class="issue-bullet">소재: <strong>te35 초록 단일 소재</strong> 집중 운영</div>
+            <div class="issue-bullet">일 예산: 빅데이 <strong>₩60,000</strong> / 상시 <strong>₩30,000</strong> 수준</div>
+            <div class="issue-bullet">CPC: <strong>₩153</strong> 수준 — 내부광고 대비 약 1/8 효율 우수</div>
+          </div>
+          <div class="issue-card yellow" style="padding:14px;">
+            <div class="issue-title" style="font-size:12px;">⚠️ 현 구조 리스크</div>
+            <div class="issue-bullet">단일 소재 의존 → 소재 피로 누적 시 성과 급락 위험</div>
+            <div class="issue-bullet">초록35 단독 집중 → CVR 낮은 SKU에 전체 예산 집중</div>
+            <div class="issue-bullet">광고 중단 시 자연유입 전무 — 브랜드 자산 미형성 상태</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 성별 인사이트 -->
+      <div>
+        <div class="sub-title">성별 타겟 인사이트 — 핵심 발견</div>
+        <div class="gender-box">
+          <div class="gender-title">⚡ Target Audience Insight</div>
+          <div class="gender-headline">여성 타겟 광고에<br><em>35세 이상 남성</em>이 다수 유입 중</div>
+          <div class="gender-findings">
+            <div class="gender-finding">
+              <div class="gf-label">현재 타겟 설정</div>
+              <div class="gf-value">여성 중심 타겟팅</div>
+            </div>
+            <div class="gender-finding">
+              <div class="gf-label">실제 유입 신호</div>
+              <div class="gf-value">35세 이상 남성 다수 노출·클릭</div>
+            </div>
+            <div class="gender-finding">
+              <div class="gf-label">제품 카테고리</div>
+              <div class="gf-value">쿠션 타입 선크림 SPF35</div>
+            </div>
+            <div class="gender-finding">
+              <div class="gf-label">일본 남성 UV시장</div>
+              <div class="gf-value">근년 급성장 트렌드</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:8px;">
+            <div class="gs-label">→ 긍정적 검토</div>
+            <div class="gs-items" style="margin-bottom:10px;">
+              <div class="gs-item-pos">35세↑ 남성 UV케어 수요 실재</div>
+              <div class="gs-item-pos">쿠션 = 간편함 소구 가능</div>
+              <div class="gs-item-pos">신규 타겟 확장 기회</div>
+            </div>
+          </div>
+          <div>
+            <div class="gs-label" style="color:#fca5a5;">⚠ 검증이 필요한 부분</div>
+            <div class="gs-items">
+              <div class="gs-item-neg">노출이 실제 구매층에 닿고 있는지 불확실</div>
+              <div class="gs-item-neg">클릭 후 전환 없으면 광고비 낭비 가능성</div>
+              <div class="gs-item-neg">남성 소구 소재 없어 유입→전환 연결 어려운 구조</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="page-num">05 / 07</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SLIDE 6 · 4·5월 전략
+══════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <div>
+      <div class="section-num">Section 05 · Strategy</div>
+      <div class="slide-title">4·5월 운영전략 — 광고 · 프로모션 · CVR</div>
+    </div>
+  </div>
+  <div class="slide-body">
+
+    <!-- 4월 -->
+    <div style="margin-bottom:20px;">
+      <div class="month-label apr">📘 4월 — 채널 확장 & 리뷰 파이프라인 구축</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:11px;">
+
+        <div class="strategy-card">
+          <div class="strategy-tag tag-ad">메타 광고</div>
+          <div class="strategy-title">소재 다각화</div>
+          <div class="s-bullet">봄·야외 씬 신규 소재 1~2개 제작 (나들이·벚꽃 메시지)</div>
+          <div class="s-bullet">파랑(PARANG) 전용 광고세트 신설 — CVR 5.6% SKU 집중</div>
+          <div class="s-bullet">35세↑ 남성 타겟 테스트 세트 소규모 별도 운영</div>
+          <div class="s-bullet">골든위크 전(4/20~28) 예산 집중 ₩60,000~80,000</div>
+        </div>
+
+        <div class="strategy-card" style="border-color:#1a6b3c;">
+          <div class="strategy-tag" style="background:#dcfce7;color:#14532d;">아마존 내부광고</div>
+          <div class="strategy-title">스폰서드 재개 검토</div>
+          <div class="s-bullet">아마존 내 검색 유입 전무 — 내부광고 부재가 CVR에 직결</div>
+          <div class="s-bullet">검색 구매 의향 높은 고객층 별도 포착 가능</div>
+          <div class="s-bullet">스폰서 프로덕트: 초록35·파랑 키워드 타겟팅 테스트</div>
+          <div class="s-bullet">CPC ₩109 이력 있음 — 소규모 예산으로 효율 재측정</div>
+        </div>
+
+        <div class="strategy-card" style="border-color:#7c3aed;">
+          <div class="strategy-tag" style="background:#ede9fe;color:#5b21b6;">인플루언서</div>
+          <div class="strategy-title">협업 탐색 시작</div>
+          <div class="s-bullet">일본 스킨케어·선케어 유튜버·인스타그래머 리스트업</div>
+          <div class="s-bullet">소규모 마이크로 인플루언서(팔로워 1~5만) 우선 접촉</div>
+          <div class="s-bullet">제품 제공 후 솔직 리뷰 — 아마존 링크 연동으로 전환 추적</div>
+          <div class="s-bullet">비용 효율적 + 신뢰도 높은 유입 확보 목적</div>
+        </div>
+
+        <div class="strategy-card" style="border-color:#7c3aed;">
+          <div class="strategy-tag" style="background:#f5f3ff;color:#7c3aed;">아마존 Vine</div>
+          <div class="strategy-title">리뷰 확보 시작</div>
+          <div class="s-bullet">아마존 바인(Vine): 아마존이 선정한 신뢰 리뷰어에게 제품 제공 → 정식 리뷰 획득</div>
+          <div class="s-bullet">리뷰 0건 → 5건+ 확보 시 CVR 상승 기대</div>
+          <div class="s-bullet">초록35·파랑 우선 신청 — 각 SKU별 진행</div>
+          <div class="s-bullet">비용: 제품 원가만 부담, 리뷰 보장은 아니나 신뢰도 높음</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 5월 -->
+    <div>
+      <div class="month-label may">📗 5월 — 성수기 집중 & 리뷰 효과 수확</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:11px;">
+
+        <div class="strategy-card">
+          <div class="strategy-tag tag-ad">메타 광고</div>
+          <div class="strategy-title">UV 시즌 스케일업</div>
+          <div class="s-bullet">4월 A/B 결과 기반 성과 소재 예산 집중 확대</div>
+          <div class="s-bullet">어머니의 날(5/11) 선물 소재 별도 운영</div>
+          <div class="s-bullet">남성 테스트 데이터 기반 예산 비중 확대 또는 철수 결정</div>
+          <div class="s-bullet">5월 스마일세일 기간 집중 투입</div>
+        </div>
+
+        <div class="strategy-card" style="border-color:#1a6b3c;">
+          <div class="strategy-tag" style="background:#dcfce7;color:#14532d;">아마존 내부광고</div>
+          <div class="strategy-title">성수기 확장 운영</div>
+          <div class="s-bullet">4월 데이터 기반 효율 확인된 키워드 중심 예산 증액</div>
+          <div class="s-bullet">「日焼け止め」「UVクッション」등 시즌 키워드 추가</div>
+          <div class="s-bullet">스폰서 브랜드 광고로 브랜드 인지도 동시 제고</div>
+          <div class="s-bullet">메타(외부) + 내부광고 복합 운영으로 풀퍼널 구조 완성</div>
+        </div>
+
+        <div class="strategy-card" style="border-color:#7c3aed;">
+          <div class="strategy-tag" style="background:#ede9fe;color:#5b21b6;">인플루언서</div>
+          <div class="strategy-title">콘텐츠 게시 & 추적</div>
+          <div class="s-bullet">4월 협업 인플루언서 콘텐츠 5월 게시 타이밍 조율</div>
+          <div class="s-bullet">아마존 링크 클릭·전환 데이터 추적</div>
+          <div class="s-bullet">성과 인플루언서 장기 협업 전환 검토</div>
+          <div class="s-bullet">UV 시즌 콘텐츠 추가 협업 진행</div>
+        </div>
+
+        <div class="strategy-card" style="border-color:#d4a017;">
+          <div class="strategy-tag tag-promo">프로모션</div>
+          <div class="strategy-title">성수기 기획 대응</div>
+          <div class="s-bullet">어머니의 날(5/11) 선물 패키지 구성</div>
+          <div class="s-bullet">Vine 리뷰 게시 후 CVR 변화 추적 — 효과 측정</div>
+          <div class="s-bullet">리뷰 5건↑ + UV 시즌 복합 효과로 CVR 0.5→1.0% 목표</div>
+          <div class="s-bullet">파랑+초록35 세트 번들 제안 — 고CVR SKU 활용</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="page-num">06 / 07</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SLIDE 7 · CVR 구체 개선안
+══════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <div>
+      <div class="section-num">Section 06 · CVR Deep Dive</div>
+      <div class="slide-title">CVR 개선 — 전체 실행 계획</div>
+    </div>
+    <div style="text-align:right;padding-top:10px;font-size:12px;color:var(--gray);">
+      현재 <strong style="color:var(--red)">0.38%</strong> → 목표 <strong style="color:var(--green)">1.0~1.5%</strong>
+    </div>
+  </div>
+  <div class="slide-body" style="padding:24px 60px 36px;">
+
+    <!-- 데이터 근거 배너 -->
+    <div style="background:var(--black);border-radius:8px;padding:11px 18px;margin-bottom:14px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+      <div style="font-size:11px;font-weight:700;color:var(--green-light);white-space:nowrap;">📊 데이터 근거</div>
+      <span style="font-size:11px;color:rgba(255,255,255,0.7);">파랑 CVR <strong style="color:#4ade80;">5.6%</strong> vs 초록35 <strong style="color:#f87171;">0.26%</strong> — 20배 차이</span>
+      <span style="color:rgba(255,255,255,0.3);">|</span>
+      <span style="font-size:11px;color:rgba(255,255,255,0.7);">세션 200+ 유입 중 CVR 0.38% — 유입이 아닌 <strong style="color:white;">신뢰·설득 문제</strong></span>
+      <span style="color:rgba(255,255,255,0.3);">|</span>
+      <span style="font-size:11px;color:rgba(255,255,255,0.7);">경쟁사 대비 가격 파격 할인 합의 → <strong style="color:#4ade80;">즉시 실행 가능</strong></span>
+    </div>
+
+    <table class="cvr-detail">
+      <thead>
+        <tr>
+          <th style="width:100px;">구분</th>
+          <th style="width:150px;">개선 요인</th>
+          <th>현황 / 근거</th>
+          <th>4월 실행</th>
+          <th>5월 실행</th>
+          <th style="width:110px;">기대 효과</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- 가격 -->
+        <tr style="background:#fff9f0;">
+          <td style="text-align:center;">
+            <span class="phase-tag" style="background:#c0392b;color:white;font-size:10px;">가격</span>
+          </td>
+          <td><strong>경쟁사 대비 파격 할인</strong><br><span style="font-size:10px;color:var(--red);font-weight:600;">즉시 실행 가능</span></td>
+          <td style="font-size:11px;color:#374151;">30~40% 할인에도 전환 미발생 반복<br>경쟁사 비교 후 가격 파격 인하 합의 완료<br>정가 자체 인하 → 검색결과 가격 경쟁력 확보</td>
+          <td class="action">경쟁사 대비 파격 할인가 즉시 적용<br>스마일세일 기간 추가 할인 이중 혜택<br>세트 번들 구성으로 AOV 방어 병행</td>
+          <td class="action">가격 인하 후 CVR 변화 추적<br>효과 확인 시 전 SKU 확대 적용<br>어머니의 날·UV시즌 기획전 연계</td>
+          <td style="font-size:11px;color:var(--green);font-weight:600;">단기 CVR<br>즉시 상승<br>기대</td>
+        </tr>
+
+        <!-- 파랑 SKU -->
+        <tr style="background:#f0fff4;">
+          <td style="text-align:center;">
+            <span class="phase-tag" style="background:#1a6b3c;color:white;font-size:10px;">SKU</span>
+          </td>
+          <td><strong>파랑 집중 육성</strong><br><span style="font-size:10px;color:var(--green);font-weight:600;">예산 재배분만으로 즉시 효과</span></td>
+          <td style="font-size:11px;color:#374151;">파랑 CVR <strong>5.6%</strong> vs 초록35 <strong>0.26%</strong> (20배)<br>세션 71건에 4건 구매 — 소수 유입에도 전환 실재<br>현재 광고 예산 집중 안 된 상태</td>
+          <td class="action">파랑 전용 메타 광고세트 신설<br>파랑 Vine 신청 병행 (리뷰 보완)<br>파랑 단독 랜딩 흐름 점검</td>
+          <td class="action">파랑 성과 확인 후 예산 비중 확대<br>파랑+초록35 세트 번들 구성<br>파랑 단독 매출 비중 목표 설정</td>
+          <td style="font-size:11px;color:var(--green);font-weight:600;">포트폴리오<br>CVR 평균↑<br>매출 다각화</td>
+        </tr>
+
+        <!-- 광고↔페이지 연결 -->
+        <tr style="background:#fffbeb;">
+          <td style="text-align:center;">
+            <span class="phase-tag" style="background:#d4a017;color:white;font-size:10px;">광고↔페이지</span>
+          </td>
+          <td><strong>소재–상세페이지 연결</strong><br><span style="font-size:10px;color:var(--yellow);font-weight:600;">이탈 원인 점검 필요</span></td>
+          <td style="font-size:11px;color:#374151;">외부광고 클릭 후 상세페이지 메시지 불일치 가능성<br>광고 소재 씬 ≠ 상세페이지 씬 → 이탈율 높음<br>클릭은 있으나 구매 미연결 구조 반복</td>
+          <td class="action">광고 소재 메시지와 A+ Content 씬·카피 완전 일치 점검<br>봄·UV 시즌 소재 전환 시 상세페이지도 동시 업데이트<br>랜딩 흐름: 광고 → 상품 → 구매 단계별 이탈 체크</td>
+          <td class="action">UV 시즌 상세페이지 계절 이미지 업데이트<br>광고 소재 A/B 결과 기반 최적 메시지 고정<br>소재-페이지 일치 후 CVR 변화 측정</td>
+          <td style="font-size:11px;color:var(--green);font-weight:600;">이탈 감소<br>체류시간↑<br>CVR 개선</td>
+        </tr>
+
+        <!-- 소재 전략 -->
+        <tr style="background:#f5f3ff;">
+          <td style="text-align:center;">
+            <span class="phase-tag" style="background:#7c3aed;color:white;font-size:10px;">소재</span>
+          </td>
+          <td><strong>소재 다각화 & 시즌 전환</strong><br><span style="font-size:10px;color:#7c3aed;font-weight:600;">단일 소재 피로 해소</span></td>
+          <td style="font-size:11px;color:#374151;">현 초록35 단일 소재 집중 → 소재 피로 리스크<br>4월 자외선 상승·벚꽃시즌·골든위크 — 시즌 소구 최적 시점<br>경쟁 브랜드 광고 집중 구간, 선점이 중요</td>
+          <td class="action">봄·야외 씬 신규 소재 1~2개 제작 ("나들이 선케어")<br>현 소재 + 신규 소재 A/B 병행 테스트 구조<br>성과 기준: CTR 2.5%↑ / CPC ₩150↓ 목표<br>골든위크 직전(4/20~28) ₩60,000~80,000 집중 투입</td>
+          <td class="action">4월 A/B 결과 기반 성과 소재 스케일업<br>UV 시즌 소재로 전환 (SPF·자외선 소구)<br>어머니의 날(5/11) 선물 전용 소재 추가</td>
+          <td style="font-size:11px;color:var(--green);font-weight:600;">CTR↑<br>CPC↓<br>유입 질 개선</td>
+        </tr>
+
+        <!-- 남성 타겟 -->
+        <tr style="background:#f8f0ff;">
+          <td style="text-align:center;">
+            <span class="phase-tag" style="background:#6b21a8;color:white;font-size:10px;">타겟</span>
+          </td>
+          <td><strong>35세↑ 남성 타겟 검증</strong><br><span style="font-size:10px;color:#6b21a8;font-weight:600;">소규모 데이터 수집</span></td>
+          <td style="font-size:11px;color:#374151;">여성 타겟 광고에 35세↑ 남성이 다수 노출·클릭 확인<br>현재 남성 소구 소재 없어 유입돼도 전환 어려운 구조<br>노출이 실제 구매층에 닿고 있는지 불확실 — 검증 필요</td>
+          <td class="action">남성 UV케어 소구 소재 1개 별도 제작<br>35세↑ 남성 타겟 세트 소규모(₩10,000) 운영<br>4/20~28 골든위크 기간 전환 데이터 집중 수집</td>
+          <td class="action">4월 데이터 기반 의사결정<br>성과 시 예산 확대·소재 추가<br>미성과 시 여성 타겟 복귀 후 분석</td>
+          <td style="font-size:11px;color:var(--gray);font-weight:600;">데이터 기반<br>타겟 확장<br>또는 유지</td>
+        </tr>
+
+        <!-- 리뷰 -->
+        <tr>
+          <td style="text-align:center;">
+            <span class="phase-tag" style="background:#7c3aed;color:white;font-size:10px;">리뷰</span>
+          </td>
+          <td><strong>Vine + 구매자 팔로업</strong><br><span style="font-size:10px;color:#7c3aed;font-weight:600;">복리 자산 구축</span></td>
+          <td style="font-size:11px;color:#374151;">리뷰 수 절대적 부족 — 구매 결정 신뢰 근거 없음<br>리뷰 0건 SKU → Vine 신청 가능<br>기 구매자 → 셀러 센트럴 리뷰 요청 자동 발송</td>
+          <td class="action">리뷰 없는 SKU: 아마존 Vine 신청<br>기 구매자: 셀러 센트럴 리뷰 요청 자동화 설정<br>마이크로 인플루언서(1~5만) 접촉 → 아마존 링크 연동</td>
+          <td class="action">Vine 리뷰 게시 확인 (SKU당 5건↑ 목표)<br>인플루언서 콘텐츠 게시 타이밍 조율<br>리뷰 전후 CVR 변화 추적 및 다음 시딩 계획</td>
+          <td style="font-size:11px;color:var(--green);font-weight:600;">CVR +0.2~0.4%p<br>중장기<br>복리 효과</td>
+        </tr>
+
+        <!-- 채널 확장 -->
+        <tr>
+          <td style="text-align:center;">
+            <span class="phase-tag" style="background:#6b7280;color:white;font-size:10px;">채널</span>
+          </td>
+          <td><strong>SNS·LINE·내부광고</strong><br><span style="font-size:10px;color:var(--gray);font-weight:600;">중기 채널 다각화</span></td>
+          <td style="font-size:11px;color:#374151;">메타 단일 채널 의존 구조 → 리스크 집중<br>LINE: 일본 월 9,500만 사용자 — 스킨케어 구매층 활성<br>X·인스타그램 재팬: 일본 뷰티 소비자 주요 채널<br>아마존 내부광고: 검색 구매 의향층 직접 포착 가능</td>
+          <td class="action">X·인스타그램 재팬 소규모 광고 테스트<br>LINE 광고 타당성 검토 (스킨케어 타겟팅)<br>인플루언서 협업 아마존 링크 연동</td>
+          <td class="action">성과 채널 예산 집중 확대<br>아마존 내부광고(스폰서드) 재개 검토<br>채널별 CVR 비교 → 최적 믹스 확정</td>
+          <td style="font-size:11px;color:var(--gray);font-weight:600;">브랜드 인지<br>중기 확산<br>유입 다각화</td>
+        </tr>
+
+      </tbody>
+    </table>
+
+    <div style="background:var(--black);border-radius:8px;padding:11px 18px;margin-top:12px;">
+      <div style="font-size:11px;color:rgba(255,255,255,0.8);line-height:1.7;">
+        <strong style="color:white;">즉시 효과:</strong> 가격 파격 인하 + 파랑 광고세트 신설 — 리뷰 없이도 빠른 CVR 개선 가능. &nbsp;|&nbsp;
+        <strong style="color:white;">단기(4월):</strong> 소재 다각화 + 광고↔페이지 연결 점검 + 남성 타겟 소규모 검증. &nbsp;|&nbsp;
+        <strong style="color:white;">중기(5월~):</strong> 리뷰 누적 복리 효과 + 채널 확장으로 CVR 1.0% 진입 목표.
+      </div>
+    </div>
+  </div>
+  <div class="page-num">07 / 07</div>
+</div>
+
+<script>
+// ── CALENDAR ──
+const calData = [
+  {d:1,s:2335},{d:2,s:0},{d:3,s:0},{d:4,s:3198},{d:5,s:3198},
+  {d:6,s:3198},{d:7,s:5533},{d:8,s:3198},{d:9,s:12792},{d:10,s:0},
+  {d:11,s:3490},{d:12,s:3198},{d:13,s:0},{d:14,s:3198},{d:15,s:0},
+  {d:16,s:0},{d:17,s:6396},{d:18,s:9594},{d:19,s:3490},{d:20,s:2335},
+  {d:21,s:0},{d:22,s:0},{d:23,s:3490},{d:24,s:0},{d:25,s:0},
+  {d:26,s:0},{d:27,s:0},{d:28,s:3490},{d:29,s:0},{d:30,s:2335},{d:31,s:0}
+];
+// March 1 2026 = Sunday (col 0)
+const cal = document.getElementById('cal');
+let html = '';
+calData.forEach(item => {
+  const isSale = item.d >= 3 && item.d <= 9;
+  const cls = item.s > 0 ? 'buy' : 'nobuy';
+  const amtLabel = item.s > 0 ? `¥${(item.s/1000).toFixed(1)}k` : '—';
+  const eventTag = isSale && item.s > 0 ? `<div class="cal-event">세일</div>` : '';
+  html += `<div class="cal-day ${cls}">
+    <div class="cal-dn">${item.d}</div>
+    <div class="cal-amt">${amtLabel}</div>
+    ${eventTag}
+  </div>`;
+});
+cal.innerHTML = html;
+</script>
+</body>
+</html>
